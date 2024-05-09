@@ -113,6 +113,17 @@ class PagingController<PageKeyType, ItemType>
     }
   }
 
+  /// Replaces itemList with [newList] keeping all the existing pagination
+  /// state and notifying listeners
+  void replaceList(List<ItemType>? newList) {
+    value = PagingState<PageKeyType, ItemType>(
+      error: value.error,
+      itemList: newList,
+      nextPageKey: value.nextPageKey,
+    );
+    notifyStatusListeners(value.status);
+  }
+
   /// Restarts the pagination process.
   ///
   /// This cancels the current fetch operation and resets the state.
