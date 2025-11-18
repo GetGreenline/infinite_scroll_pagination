@@ -114,14 +114,19 @@ class PagingController<PageKeyType, ItemType>
   }
 
   /// Replaces itemList with [newList] keeping all the existing pagination
-  /// state and notifying listeners
-  void replaceList(List<ItemType>? newList) {
-    value = PagingState<PageKeyType, ItemType>(
-      error: value.error,
-      itemList: newList,
-      nextPageKey: value.nextPageKey,
+  void replaceList(List<ItemType>? newItems) {
+    if (newItems == null || newItems.isEmpty) {
+      value = value.reset();
+      return;
+    }
+
+    value = value.copyWith(
+      pages: [newItems],
+      keys: [0 as PageKeyType],
+      hasNextPage: false,
+      isLoading: false,
+      error: null,
     );
-    notifyStatusListeners(value.status);
   }
 
   /// Restarts the pagination process.
